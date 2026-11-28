@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sample checkout page for the LengthHairCare school project.">
+    <meta name="robots" content="noindex,follow">
+    <title>Sample Checkout | LengthHairCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<header>
+    <nav aria-label="Main navigation">
+        <a href="../index.html" class="logo">LengthHairCare</a>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="enquiry.html">Hair Guide</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="products.html" class="cart">Back to shop</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-introduction">
+        <p class="eyebrow">Sample checkout</p>
+        <h1>Complete Your Order</h1>
+        <p>Review a sample order for the LengthHairCare school project.</p>
+    </section>
+
+    <section class="checkout-layout" aria-label="Sample checkout">
+        <div class="checkout-panel" id="checkout-panel">
+            <h2>Your details</h2>
+
+            <div class="checkout-fields">
+                <div class="checkout-field wide">
+                    <label for="customer-name">Full name</label>
+                    <input id="customer-name" type="text"
+                           autocomplete="name" required minlength="2">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="customer-email">Email address</label>
+                    <input id="customer-email" type="email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="checkout-field">
+                    <label for="customer-phone">Phone number</label>
+                    <input id="customer-phone" type="tel"
+                           autocomplete="tel" required>
+                </div>
+            </div>
+
+            <h2>Delivery</h2>
+            <div class="checkout-field">
+                <label for="delivery-method">Choose a delivery method</label>
+                <select id="delivery-method">
+                    <option value="collection">Collection — free (sample)</option>
+                    <option value="local">Gqeberha delivery — R80 (sample fee)</option>
+                </select>
+            </div>
+
+            <div class="checkout-fields" id="address-fields" hidden>
+                <div class="checkout-field wide">
+                    <label for="street-address">Street address</label>
+                    <input id="street-address" list="street-suggestions"
+                           autocomplete="street-address"
+                           placeholder="Start typing a street">
+
+                    <datalist id="street-suggestions">
+                        <option value="Commercial Road, Sidwell"></option>
+                        <option value="Cape Road, Gqeberha"></option>
+                        <option value="Main Road, Walmer"></option>
+                        <option value="Russell Road, Central"></option>
+                    </datalist>
+                </div>
+
+                <div class="checkout-field">
+                    <label for="suburb">Suburb</label>
+                    <input id="suburb" type="text"
+                           autocomplete="address-level3">
+                </div>
+
+                <div class="checkout-field">
+                    <label for="postal-code">Postal code</label>
+                    <input id="postal-code" type="text"
+                           inputmode="numeric"
+                           autocomplete="postal-code">
+                </div>
+            </div>
+
+            <h2>Payment method</h2>
+            <fieldset class="payment-options">
+                <legend>Choose a sample option</legend>
+
+                <label>
+                    <input type="radio" name="payment"
+                           value="Pay on collection" checked>
+                    Pay on collection
+                </label>
+
+                <label>
+                    <input type="radio" name="payment"
+                           value="Card payment">
+                    Card payment (sample)
+                </label>
+
+                <label>
+                    <input type="radio" name="payment"
+                           value="EFT">
+                    EFT (sample)
+                </label>
+            </fieldset>
+
+            <p class="sample-label">No card or banking details are requested.</p>
+
+            <h2>Your hair-care tip</h2>
+            <div class="checkout-field">
+                <label for="porosity">Choose your hair porosity</label>
+                <select id="porosity">
+                    <option value="">Choose one</option>
+                    <option value="low">Low porosity</option>
+                    <option value="medium">Medium porosity</option>
+                    <option value="high">High porosity</option>
+                </select>
+            </div>
+
+            <p id="porosity-tip" class="form-help" aria-live="polite">
+                Choose a porosity type to see a sample care tip.
+            </p>
+
+            <button id="place-order" class="button checkout-submit"
+                    type="button">
+                Place sample order
+            </button>
+
+            <p id="checkout-result"
+               class="form-result checkout-result"
+               role="status"
+               aria-live="polite"
+               tabindex="-1"
+               hidden></p>
+        </div>
+
+        <aside class="order-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Order summary</h2>
+
+            <div class="summary-row">
+                <span>Hair Growth Oil × <span id="quantity-label">1</span></span>
+                <strong id="items-total">R350</strong>
+            </div>
+
+            <div class="checkout-field">
+                <label for="quantity">Quantity</label>
+                <input id="quantity" type="number"
+                       min="1" max="10" value="1" required>
+            </div>
+
+            <div class="summary-row">
+                <span id="delivery-label">Collection — free (sample)</span>
+                <strong id="delivery-total">Free</strong>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Sample total</span>
+                <strong id="order-total">R350</strong>
+            </div>
+
+            <p class="sample-label">
+                Product price and delivery fee are sample amounts for this project.
+            </p>
+
+            <p><a href="products.html">Continue shopping</a></p>
+        </aside>
+    </section>
+
+    <section class="feature-card" aria-labelledby="street-feature-title">
+        <h2 id="street-feature-title">Address suggestions</h2>
+        <p>
+            When local delivery is selected, start typing in the street field
+            to see sample street suggestions.
+        </p>
+    </section>
+
+    <section class="student-feedback" aria-labelledby="comments-title">
+        <h2 id="comments-title">Sample student comments</h2>
+
+        <div class="comment-grid">
+            <article class="student-comment">
+                <p>“The order summary makes it easy to see the quantity and total.”</p>
+                <strong>Student comment — sample</strong>
+            </article>
+
+            <article class="student-comment">
+                <p>“I like being able to choose collection or delivery.”</p>
+                <strong>Student comment — sample</strong>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 LengthHairCare (Pty) Ltd. All rights reserved.</p>
+    <p>
+        <a href="contact.html">Contact Us</a> |
+        <a href="about.html">About Us</a> |
+        <a href="products.html">Shop</a>
+    </p>
+</footer>
+
+<script>
+    const quantity = document.querySelector("#quantity");
+    const delivery = document.querySelector("#delivery-method");
+    const addressFields = document.querySelector("#address-fields");
+    const placeOrder = document.querySelector("#place-order");
+    const result = document.querySelector("#checkout-result");
+
+    const updateSummary = () => {
+        const count = Math.min(10, Math.max(1, Number(quantity.value) || 1));
+        const deliveryFee = delivery.value === "local" ? 80 : 0;
+
+        document.querySelector("#quantity-label").textContent = count;
+        document.querySelector("#items-total").textContent = `R${count * 350}`;
+        document.querySelector("#delivery-total").textContent =
+            deliveryFee === 0 ? "Free" : `R${deliveryFee}`;
+        document.querySelector("#delivery-label").textContent =
+            delivery.selectedOptions[0].text;
+        document.querySelector("#order-total").textContent =
+            `R${count * 350 + deliveryFee}`;
+
+        const needsAddress = delivery.value === "local";
+        addressFields.hidden = !needsAddress;
+
+        addressFields.querySelectorAll("input").forEach((field) => {
+            field.required = needsAddress;
+        });
+    };
+
+    quantity.addEventListener("input", updateSummary);
+    delivery.addEventListener("change", updateSummary);
+    updateSummary();
+
+    document.querySelector("#porosity").addEventListener("change", (event) => {
+        const tips = {
+            low: "Sample tip: try applying a small amount of product to damp hair.",
+            medium: "Sample tip: keep a simple routine and adjust based on how your hair feels.",
+            high: "Sample tip: try layering moisture and sealing it in with a suitable product."
+        };
+
+        document.querySelector("#porosity-tip").textContent =
+            tips[event.target.value] ||
+            "Choose a porosity type to see a sample care tip.";
+    });
+
+    placeOrder.addEventListener("click", () => {
+        const requiredFields = Array.from(
+            document.querySelectorAll(
+                "#checkout-panel [required], #quantity[required]"
+            )
+        );
+        const invalidField = requiredFields.find(
+            (field) => !field.checkValidity()
+        );
+
+        if (invalidField) {
+            invalidField.reportValidity();
+            invalidField.focus();
+            return;
+        }
+
+        const name = document.querySelector("#customer-name").value.trim();
+        const payment = document.querySelector(
+            'input[name="payment"]:checked'
+        ).value;
+
+        result.textContent =
+            `Sample order complete, ${name}. Payment option: ${payment}. ` +
+            "No order was sent and no payment was taken.";
+        result.hidden = false;
+        result.focus();
+    });
+</script>
+</body>
+</html>
