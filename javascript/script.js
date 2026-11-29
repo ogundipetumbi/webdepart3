@@ -86,6 +86,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const count = document.querySelector('#product-count');
         const empty = document.querySelector('#no-products');
 
+        // Read an optional category from links such as products.html?filter=oil.
+        const requestedCategory = new URLSearchParams(window.location.search).get('filter');
+
+        // If that category exists in the shop filter, select it automatically.
+        if (
+        filter &&
+        Array.from(filter.options).some((option) => option.value === requestedCategory)
+) {
+    filter.value = requestedCategory;
+}
+
         const render = () => {
 
             const query = (search?.value || '').trim().toLowerCase();
