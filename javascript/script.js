@@ -1,4 +1,4 @@
-﻿/* LengthHairCare interactions for the hair guide, product catalogue and forms. */
+/* LengthHairCare interactions for the hair guide, product catalogue and forms. */
 
 // This makes sure the JavaScript only runs after the webpage has finished loading.
 document.addEventListener('DOMContentLoaded', () => {
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 name: 'Herbal Hair Tea Spray',
                 category: 'spray',
-                price: 'Price on enquiry',
+                price: 'R250',
                 image: '../assets/high-porosity-herbal-tea.jpg',
                 alt: 'Herbal hair tea spray for a refreshing moisture boost',
                 description: 'A refreshing herbal spray to add a light layer of moisture to your routine.'
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 name: 'Porosity Care Combo',
                 category: 'combo',
-                price: 'Price on enquiry',
+                price: 'R600',
                 image: '../assets/high-porosity-care-combo.jpg',
                 alt: 'Hair care products arranged as a porosity care combo',
                 description: 'A convenient pairing for people who want to explore a simple care routine.'
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 name: 'Low Porosity Hair Oil',
                 category: 'oil',
-                price: 'Price on enquiry',
+                price: 'R350',
                 image: '../assets/low-porosity-hair-oil.jpg',
                 alt: 'Hair oil recommendation for low porosity hair',
                 description: 'A lighter oil option to discuss if you are concerned about product build-up.'
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 name: 'Medium Porosity Hair Tea',
                 category: 'spray',
-                price: 'Price on enquiry',
+                price: 'R250',
                 image: '../assets/medium-porosity-herbal-tea.jpg',
                 alt: 'Herbal tea hair product for medium porosity hair',
                 description: 'A balanced herbal spray option for a regular moisture routine.'
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 name: 'High Porosity Hair Tea',
                 category: 'spray',
-                price: 'Price on enquiry',
+                price: 'R250',
                 image: '../assets/high-porosity-herbal-tea.jpg',
                 alt: 'Herbal tea product for high porosity hair',
                 description: 'A refreshing spray to complement a routine focused on retaining moisture.'
