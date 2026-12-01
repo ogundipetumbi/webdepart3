@@ -1,9 +1,7 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <!-- Basic information about the webpage -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,43 +18,32 @@
 
     <!-- Link to the website stylesheet -->
     <link rel="stylesheet" href="./css/style.css">
-
 </head>
 
-
 <body>
-
     <!-- Header containing the website navigation -->
     <header>
-
         <nav aria-label="Main navigation">
-
             <a href="index.html" class="logo">LengthHairCare</a>
 
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="pages/products.html">Shop</a></li>
                 <li><a href="pages/enquiry.html">Hair Guide</a></li>
+                <li><a href="pages/hair-journal.html">Hair Journal</a></li>
                 <li><a href="pages/about.html">About Us</a></li>
                 <li><a href="pages/contact.html">Contact</a></li>
-                <li><a href="pages/hair-journal.html">Hair Journal</a></li>
             </ul>
 
             <a href="pages/enquiry.html" class="cart">Enquire</a>
-
         </nav>
-
     </header>
-
 
     <!-- Main content of the homepage -->
     <main>
-
         <!-- Hero section -->
         <section class="hero">
-
             <div class="hero-content">
-
                 <h1>Embrace Healthy Hair Naturally</h1>
 
                 <p>
@@ -71,25 +58,35 @@
                 <a href="pages/enquiry.html" class="button secondary-button">
                     Learn More
                 </a>
-
             </div>
-
         </section>
 
+        <!-- Hair Journal invitation -->
+        <section class="journal-preview" aria-labelledby="journal-preview-heading">
+            <p class="eyebrow">The Hair Journal</p>
+
+            <h2 id="journal-preview-heading">
+                Simple steps for a healthier hair routine
+            </h2>
+
+            <p>
+                Explore practical, beginner-friendly hair-care guidance
+                from LengthHairCare.
+            </p>
+
+            <a href="pages/hair-journal.html" class="button">
+                Read the Hair Journal
+            </a>
+        </section>
 
         <!-- Featured products section -->
         <section class="featured-products">
-
             <h2>Featured Products</h2>
 
             <div class="product-container">
-
-
                 <!-- Hair Growth Oil -->
                 <article class="product-card">
-
                     <div class="product-image">
-
                         <button class="gallery-trigger"
                             type="button"
                             data-full-image="assets/high-porosity-hair-oil.jpg"
@@ -99,9 +96,7 @@
                             <img
                                 src="assets/high-porosity-hair-oil.jpg"
                                 alt="LengthHairCare hair growth oil">
-
                         </button>
-
                     </div>
 
                     <h3>Hair Growth Oil</h3>
@@ -114,15 +109,11 @@
                     <a href="pages/products.html" class="button">
                         View Product
                     </a>
-
                 </article>
-
 
                 <!-- Herbal Hair Tea Spray -->
                 <article class="product-card">
-
                     <div class="product-image">
-
                         <button class="gallery-trigger"
                             type="button"
                             data-full-image="assets/high-porosity-herbal-tea.jpg"
@@ -132,9 +123,7 @@
                             <img
                                 src="assets/high-porosity-herbal-tea.jpg"
                                 alt="LengthHairCare herbal hair tea spray">
-
                         </button>
-
                     </div>
 
                     <h3>Herbal Hair Tea Spray</h3>
@@ -147,15 +136,11 @@
                     <a href="pages/products.html" class="button">
                         View Product
                     </a>
-
                 </article>
-
 
                 <!-- Natural Hair Growth Guide -->
                 <article class="product-card">
-
                     <div class="product-image">
-
                         <button class="gallery-trigger"
                             type="button"
                             data-full-image="assets/hair-care-comb-guide.jpg"
@@ -165,9 +150,7 @@
                             <img
                                 src="assets/hair-care-comb-guide.jpg"
                                 alt="Natural hair growth guide">
-
                         </button>
-
                     </div>
 
                     <h3>Natural Hair Growth Guide</h3>
@@ -180,18 +163,12 @@
                     <a href="pages/products.html" class="button">
                         View Product
                     </a>
-
                 </article>
-
-
             </div>
-
         </section>
-
 
         <!-- About the brand section -->
         <section class="about-preview">
-
             <h2>Natural Care for Your Hair Journey</h2>
 
             <p>
@@ -203,60 +180,42 @@
             <a href="pages/about.html" class="button">
                 About Us
             </a>
-
         </section>
-
 
         <!-- Benefits section -->
         <section class="why-choose-us">
-
             <h2>Why Choose LengthHairCare?</h2>
 
             <div class="benefits">
-
-
                 <article>
-
                     <h3>Natural Ingredients</h3>
 
                     <p>
                         Our products focus on natural ingredients
                         selected for hair care.
                     </p>
-
                 </article>
 
-
                 <article>
-
                     <h3>Hair Care Guidance</h3>
 
                     <p>
                         Learn more about caring for your hair through
                         helpful information and resources.
                     </p>
-
                 </article>
 
-
                 <article>
-
                     <h3>Quality &amp; Care</h3>
 
                     <p>
                         We aim to provide quality products and
                         excellent customer service.
                     </p>
-
                 </article>
-
-
             </div>
-
         </section>
-
     </main>
-
 
     <!-- Image Lightbox -->
     <div id="image-lightbox"
@@ -271,22 +230,17 @@
             type="button"
             data-lightbox-close
             aria-label="Close enlarged image">
-
             &times;
-
         </button>
 
         <img
             class="lightbox-image"
             src=""
             alt="">
-
     </div>
-
 
     <!-- Footer containing website information -->
     <footer>
-
         <p>
             &copy; 2026 LengthHairCare (Pty) Ltd. All rights reserved.
         </p>
@@ -294,16 +248,13 @@
         <p>
             <a href="pages/contact.html">Contact Us</a> |
             <a href="pages/about.html">About Us</a> |
-            <a href="pages/products.html">Shop</a>
+            <a href="pages/products.html">Shop</a> |
+            <a href="pages/hair-journal.html">Hair Journal</a>
         </p>
-
     </footer>
-
 
     <!-- Link to JavaScript -->
     <script src="javascript/script.js"></script>
-
 </body>
 
 </html>
-
