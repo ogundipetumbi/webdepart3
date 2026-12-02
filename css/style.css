@@ -1066,3 +1066,120 @@ footer address a {
         font-size: 1rem;
     }
 }
+
+/* Guide finder quiz */
+.guide-finder {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--primary-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.guide-finder h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.guide-finder > p:not(.eyebrow) {
+    max-width: 680px;
+    margin: 0 auto 1.25rem;
+    color: var(--text-muted);
+}
+
+.guide-finder-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.guide-finder-form label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.guide-finder-form select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.85rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text-dark);
+    font: inherit;
+}
+
+.guide-finder-form button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+    background: var(--primary-color);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guide-finder-form button:hover {
+    background: var(--primary-dark);
+}
+
+.guide-finder-result {
+    max-width: 760px;
+    margin: 1.5rem auto 0;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: #fff;
+}
+
+.guide-finder-result h3 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.guide-contents {
+    margin: 1rem 0;
+    text-align: left;
+}
+
+.guide-contents summary {
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guide-contents ul {
+    margin: 0.75rem 0 0 1.2rem;
+    color: var(--text-muted);
+}
+
+.purchase-status {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .guide-finder {
+        padding: 1.25rem;
+    }
+
+    .guide-finder-form {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-finder-form button {
+        grid-column: auto;
+        justify-self: stretch;
+    }
+}
