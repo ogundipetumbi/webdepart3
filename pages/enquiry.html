@@ -167,6 +167,48 @@
 
             </div>
         </section>
+        <!-- Helps visitors find a guide based on their observations -->
+<section class="guide-finder" aria-labelledby="guide-finder-title">
+    <p class="eyebrow">Find a helpful starting point</p>
+    <h2 id="guide-finder-title">Which hair guide might suit me?</h2>
+    <p>
+        Choose the options that sound most like your hair. This is a
+        general suggestion, not a test or diagnosis.
+    </p>
+
+    <form id="guide-finder-form" class="guide-finder-form">
+        <div>
+            <label for="guide-texture">Which best describes your texture?</label>
+            <select id="guide-texture" name="texture" required>
+                <option value="">Choose an option</option>
+                <option value="straight">Straight</option>
+                <option value="wavy-coily">Wavy, curly, or coily</option>
+                <option value="unsure">I am not sure</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="guide-porosity">How does your hair usually respond?</label>
+            <select id="guide-porosity" name="porosity" required>
+                <option value="">Choose an option</option>
+                <option value="low">Water or products seem to take time to absorb</option>
+                <option value="medium">It seems fairly balanced</option>
+                <option value="high">It wets quickly, or the ends feel rough quickly</option>
+                <option value="unsure">I am not sure</option>
+            </select>
+        </div>
+
+        <button type="submit">Suggest a guide</button>
+    </form>
+
+    <div
+        id="guide-finder-result"
+        class="guide-finder-result"
+        aria-live="polite"
+        tabindex="-1"
+        hidden>
+    </div>
+</section>
 
         <!-- Customer product recommendation enquiry form -->
         <section class="hair-enquiry" aria-labelledby="enquiry-title">
