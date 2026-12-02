@@ -16,7 +16,97 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Suggests a guide based on the visitor's selected observations.
+    const guideFinderForm = document.querySelector('#guide-finder-form');
+    const guideFinderResult = document.querySelector('#guide-finder-result');
 
+    if (guideFinderForm && guideFinderResult) {
+        const guideSuggestions = {
+            'straight-low': {
+                id: 'guide-straight-low',
+                title: 'Straight Hair | Low Porosity',
+                summary: 'A lightweight starting point for hair that can feel weighed down by richer products.'
+            },
+            'straight-medium': {
+                id: 'guide-straight-medium',
+                title: 'Straight Hair | Medium Porosity',
+                summary: 'A balanced routine for straight hair that responds to a range of products.'
+            },
+            'straight-high': {
+                id: 'guide-straight-high',
+                title: 'Straight Hair | High Porosity',
+                summary: 'Gentle conditioning and lower-friction care for straight hair with rough-feeling ends.'
+            },
+            'wavy-coily-low': {
+                id: 'guide-wavy-coily-low',
+                title: 'Wavy to Coily Hair | Low Porosity',
+                summary: 'A patient routine focused on lightweight layers, cleansing, and manageable conditioning.'
+            },
+            'wavy-coily-medium': {
+                id: 'guide-wavy-coily-medium',
+                title: 'Wavy to Coily Hair | Medium Porosity',
+                summary: 'A flexible routine for waves, curls, and coils that respond to a range of products.'
+            },
+            'wavy-coily-high': {
+                id: 'guide-wavy-coily-high',
+                title: 'Wavy to Coily Hair | High Porosity',
+                summary: 'A gentle routine focused on softness, reducing friction, and caring for the ends.'
+            }
+        };
+
+        guideFinderForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const answers = new FormData(guideFinderForm);
+            const texture = answers.get('texture');
+            const porosity = answers.get('porosity');
+
+            if (!texture || !porosity) {
+                return;
+            }
+
+            if (texture === 'unsure' || porosity === 'unsure') {
+                guideFinderResult.innerHTML = `
+                    <h3>Browse all six guides</h3>
+                    <p>
+                        Hair texture and porosity clues can be hard to identify.
+                        You can compare all the guides and choose the one that
+                        sounds closest to your experience.
+                    </p>
+                    <a class="button" href="products.html?filter=guide">
+                        View all hair guides
+                    </a>
+                `;
+            } else {
+                const key = `${texture}-${porosity}`;
+                const suggestion = guideSuggestions[key];
+
+                if (!suggestion) {
+                    return;
+                }
+
+                guideFinderResult.innerHTML = `
+                    <h3>Suggested starting point: ${suggestion.title}</h3>
+                    <p>${suggestion.summary}</p>
+                    <a
+                        class="button"
+                        href="products.html?filter=guide&guide=${suggestion.id}">
+                        View this guide
+                    </a>
+                    <a class="button secondary-button" href="products.html?filter=guide">
+                        Compare all six
+                    </a>
+                `;
+            }
+
+            guideFinderResult.hidden = false;
+            guideFinderResult.focus();
+            guideFinderResult.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+            });
+        });
+    }
     // PRODUCT CATALOGUE
     const productGrid = document.querySelector('[data-product-grid]');
 
