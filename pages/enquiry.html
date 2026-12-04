@@ -1,51 +1,46 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <!-- Defines the character encoding and ensures mobile responsiveness -->
+    <!-- Set the character encoding and make the page fit mobile screens -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO description and keywords for search engines -->
-    <meta name="description" content="Learn about low, medium and high hair porosity, then ask LengthHairCare for a natural hair product recommendation in South Africa.">
+    <!-- Describe this page for search engines -->
+    <meta name="description" content="Learn about hair porosity and find a LengthHairCare guide for your hair texture and porosity.">
     <meta name="keywords" content="hair porosity guide, natural hair routine, hair care South Africa, porosity products">
 
-    <!-- Browser tab title -->
-    <title>Hair Porosity Guide & Product Enquiry | LengthHairCare</title>
+    <!-- Text shown in the browser tab -->
+    <title>Hair Porosity Guide | LengthHairCare</title>
 
-    <!-- Links the external stylesheet -->
+    <!-- Load the website styles -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
 
-    <!-- Website header and main navigation -->
+    <!-- Main navigation -->
     <header>
         <nav aria-label="Main navigation">
-
-            <!-- Website logo linking back to the homepage -->
             <a href="../index.html" class="logo">LengthHairCare</a>
 
-            <!-- Navigation links to the website's main pages -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="products.html">Shop</a></li>
                 <li><a href="enquiry.html" aria-current="page">Hair Guide</a></li>
+                <li><a href="hair-journal.html">Hair Journal</a></li>
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
 
-            <!-- Quick link to the enquiry page -->
             <a href="enquiry.html" class="cart">Enquire</a>
-
         </nav>
     </header>
 
     <main>
 
-        <!-- Introduction to the hair porosity guide -->
+        <!-- Introduce hair porosity -->
         <section class="page-introduction">
-
             <p class="eyebrow">A little more understanding goes a long way</p>
 
             <h1>Your Natural Hair Porosity Guide</h1>
@@ -55,12 +50,10 @@
                 It is one useful clue when choosing products, though your whole routine
                 and your own experience matter too.
             </p>
-
         </section>
 
-        <!-- Interactive hair porosity guide -->
+        <!-- Explain the three porosity types -->
         <section class="hair-guide" aria-labelledby="porosity-title">
-
             <h2 id="porosity-title">Explore the three porosity types</h2>
 
             <p>
@@ -70,9 +63,8 @@
 
             <div class="porosity-container porosity-accordion">
 
-                <!-- Low porosity information card -->
+                <!-- Low porosity information -->
                 <article class="porosity-card">
-
                     <h3>
                         <button class="accordion-button"
                             type="button"
@@ -84,9 +76,7 @@
                         </button>
                     </h3>
 
-                    <!-- Hidden information becomes visible when the accordion is opened -->
                     <div id="low-panel" hidden>
-
                         <p>
                             Moisture may take longer to absorb, and products can sit
                             on the surface. Try applying a small amount to damp hair
@@ -98,13 +88,11 @@
                             <a href="products.html">hair oils and care combos</a>,
                             and introduce one product at a time.
                         </p>
-
                     </div>
                 </article>
 
-                <!-- Medium porosity information card -->
+                <!-- Medium porosity information -->
                 <article class="porosity-card">
-
                     <h3>
                         <button class="accordion-button"
                             type="button"
@@ -117,7 +105,6 @@
                     </h3>
 
                     <div id="medium-panel" hidden>
-
                         <p>
                             Hair often absorbs and retains moisture fairly well.
                             A balanced routine with regular cleansing and
@@ -129,13 +116,11 @@
                             <a href="products.html">LengthHairCare range</a>
                             and adjust based on how your hair responds.
                         </p>
-
                     </div>
                 </article>
 
-                <!-- High porosity information card -->
+                <!-- High porosity information -->
                 <article class="porosity-card">
-
                     <h3>
                         <button class="accordion-button"
                             type="button"
@@ -148,7 +133,6 @@
                     </h3>
 
                     <div id="high-panel" hidden>
-
                         <p>
                             Hair can absorb moisture quickly but may lose it
                             just as fast. Layering a moisturising product and
@@ -161,58 +145,66 @@
                             <a href="products.html">herbal spray and oil options</a>
                             can be discussed as part of a routine.
                         </p>
-
                     </div>
                 </article>
 
             </div>
         </section>
-        <!-- Helps visitors find a guide based on their observations -->
-<section class="guide-finder" aria-labelledby="guide-finder-title">
-    <p class="eyebrow">Find a helpful starting point</p>
-    <h2 id="guide-finder-title">Which hair guide might suit me?</h2>
-    <p>
-        Choose the options that sound most like your hair. This is a
-        general suggestion, not a test or diagnosis.
-    </p>
 
-    <form id="guide-finder-form" class="guide-finder-form">
-        <div>
-            <label for="guide-texture">Which best describes your texture?</label>
-            <select id="guide-texture" name="texture" required>
-                <option value="">Choose an option</option>
-                <option value="straight">Straight</option>
-                <option value="wavy-coily">Wavy, curly, or coily</option>
-                <option value="unsure">I am not sure</option>
-            </select>
-        </div>
+        <!-- Quiz to suggest one of the six hair guides -->
+        <section class="hair-guide-finder" aria-labelledby="guide-finder-title">
+            <p class="eyebrow">Find a helpful starting point</p>
 
-        <div>
-            <label for="guide-porosity">How does your hair usually respond?</label>
-            <select id="guide-porosity" name="porosity" required>
-                <option value="">Choose an option</option>
-                <option value="low">Water or products seem to take time to absorb</option>
-                <option value="medium">It seems fairly balanced</option>
-                <option value="high">It wets quickly, or the ends feel rough quickly</option>
-                <option value="unsure">I am not sure</option>
-            </select>
-        </div>
+            <h2 id="guide-finder-title">Which hair guide might suit me?</h2>
 
-        <button type="submit">Suggest a guide</button>
-    </form>
+            <p>
+                Choose the options that sound most like your hair.
+                This is a general suggestion, not a test or diagnosis.
+            </p>
 
-    <div
-        id="guide-finder-result"
-        class="guide-finder-result"
-        aria-live="polite"
-        tabindex="-1"
-        hidden>
-    </div>
-</section>
+            <!-- The JavaScript listens for this form ID -->
+            <form id="guide-finder-form" class="guide-finder-form">
+
+                <div>
+                    <label for="guide-texture">Which best describes your texture?</label>
+                    <select id="guide-texture" name="texture" required>
+                        <option value="">Choose an option</option>
+                        <option value="straight">Straight</option>
+
+                        <!-- Keep this value as wavy-to-coily to match the JavaScript -->
+                        <option value="wavy-to-coily">Wavy, curly, or coily</option>
+
+                        <option value="unsure">I am not sure</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="guide-porosity">How does your hair usually respond?</label>
+                    <select id="guide-porosity" name="porosity" required>
+                        <option value="">Choose an option</option>
+                        <option value="low">Water or products seem to take time to absorb</option>
+                        <option value="medium">It seems fairly balanced</option>
+                        <option value="high">It wets quickly, or the ends feel rough quickly</option>
+                        <option value="unsure">I am not sure</option>
+                    </select>
+                </div>
+
+                <!-- Submitting this button runs the guide suggestion JavaScript -->
+                <button type="submit">Suggest a guide</button>
+            </form>
+
+            <!-- The JavaScript puts the suggested guide here -->
+            <div
+                id="guide-finder-result"
+                class="guide-finder-result"
+                aria-live="polite"
+                tabindex="-1"
+                hidden>
+            </div>
+        </section>
 
         <!-- Customer product recommendation enquiry form -->
         <section class="hair-enquiry" aria-labelledby="enquiry-title">
-
             <h2 id="enquiry-title">Ask for a product recommendation</h2>
 
             <p>
@@ -220,12 +212,11 @@
                 availability and any price that is not listed before you decide.
             </p>
 
-            <!-- novalidate allows custom JavaScript validation messages -->
+            <!-- novalidate lets the JavaScript show custom validation messages -->
             <form id="enquiry-form" novalidate>
 
                 <!-- Customer name -->
                 <label for="enquiry-name">Full name</label>
-
                 <input
                     type="text"
                     id="enquiry-name"
@@ -235,13 +226,10 @@
                     required
                     aria-describedby="enquiry-error-name">
 
-                <!-- Displays name validation errors -->
                 <span class="field-error" id="enquiry-error-name" hidden></span>
-
 
                 <!-- Customer email address -->
                 <label for="enquiry-email">Email address</label>
-
                 <input
                     type="email"
                     id="enquiry-email"
@@ -251,54 +239,43 @@
                     required
                     aria-describedby="enquiry-error-email">
 
-                <!-- Displays email validation errors -->
                 <span class="field-error" id="enquiry-error-email" hidden></span>
 
-
-                <!-- Product or service selection -->
+                <!-- Product or service the customer is interested in -->
                 <label for="interest">What are you interested in?</label>
-
                 <select
                     id="interest"
                     name="interest"
                     required
                     aria-describedby="enquiry-error-interest">
-
                     <option value="">Choose a product or service</option>
                     <option>Hair Growth Oil</option>
                     <option>Herbal Hair Tea Spray</option>
                     <option>Natural Hair Growth Guide</option>
                     <option>Porosity Care Combo</option>
                     <option>General product advice</option>
-
                 </select>
 
                 <span class="field-error" id="enquiry-error-interest" hidden></span>
 
-
-                <!-- Customer hair porosity selection -->
+                <!-- Customer hair porosity -->
                 <label for="porosity">Hair porosity</label>
-
                 <select
                     id="porosity"
                     name="porosity"
                     required
                     aria-describedby="enquiry-error-porosity">
-
                     <option value="">Choose an option</option>
                     <option value="low">Low porosity</option>
                     <option value="medium">Medium porosity</option>
                     <option value="high">High porosity</option>
                     <option value="unsure">I am not sure</option>
-
                 </select>
 
                 <span class="field-error" id="enquiry-error-porosity" hidden></span>
 
-
-                <!-- Additional information from the customer -->
+                <!-- Customer's message -->
                 <label for="enquiry-message">What would you like help with?</label>
-
                 <textarea
                     id="enquiry-message"
                     name="message"
@@ -311,15 +288,14 @@
 
                 <span class="field-error" id="enquiry-error-message" hidden></span>
 
-
-                <!-- Submits the enquiry -->
+                <!-- Submit the product enquiry -->
                 <button type="submit">Get a recommendation</button>
 
                 <p class="form-help">
                     Please do not include private or sensitive information.
                 </p>
 
-                <!-- Displays the submission confirmation or error -->
+                <!-- The JavaScript displays the enquiry status here -->
                 <div
                     id="enquiry-result"
                     class="form-result"
@@ -327,36 +303,32 @@
                     tabindex="-1"
                     hidden>
                 </div>
-
             </form>
         </section>
 
     </main>
 
-    <!-- Website footer containing business and navigation information -->
+    <!-- Footer navigation and contact information -->
     <footer>
+        <p>&copy; 2026 LengthHairCare. All rights reserved.</p>
 
-        <p>&copy; 2026 LengthHairCare (Pty) Ltd. All rights reserved.</p>
-
-        <!-- Business address linking to Google Maps -->
         <address>
-            <a href="https://www.google.com/maps/search/?api=1&query=140%20Commercial%20Rd%2C%20Sidwell%2C%20Gqeberha%2C%206001%2C%20South%20Africa"
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=140%20Commercial%20Rd%2C%20Sidwell%2C%20Gqeberha%2C%206001%2C%20South%20Africa"
                 target="_blank"
                 rel="noopener">
                 140 Commercial Rd, Sidwell, Gqeberha, 6001, South Africa
             </a>
         </address>
 
-        <!-- Footer navigation -->
         <p>
             <a href="contact.html">Contact Us</a> |
             <a href="about.html">About Us</a> |
-            <a href="products.html">Shop</a>
+            <a href="products.html">Shop</a> |
+            <a href="hair-journal.html">Hair Journal</a>
         </p>
-
     </footer>
 
-    <!-- Loads the external JavaScript file after the HTML has been parsed -->
+    <!-- Load JavaScript after the page is parsed -->
     <script src="../javascript/script.js" defer></script>
 
 </body>
