@@ -16,111 +16,111 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-   // GUIDE FINDER QUIZ
-const guideFinderForm = document.querySelector('#guide-finder-form');
-const guideFinderResult = document.querySelector('#guide-finder-result');
+    // GUIDE FINDER QUIZ
+    const guideFinderForm = document.querySelector('#guide-finder-form');
+    const guideFinderResult = document.querySelector('#guide-finder-result');
 
-if (guideFinderForm && guideFinderResult) {
-    // Each key combines the selected texture and porosity values.
-    const guideSuggestions = {
-        'straight-low': {
-            id: 'guide-straight-low',
-            title: 'Straight Hair | Low Porosity',
-            summary: 'A lightweight starting point for hair that can feel weighed down by richer products.'
-        },
-        'straight-medium': {
-            id: 'guide-straight-medium',
-            title: 'Straight Hair | Medium Porosity',
-            summary: 'A balanced routine for straight hair that responds to a range of products.'
-        },
-        'straight-high': {
-            id: 'guide-straight-high',
-            title: 'Straight Hair | High Porosity',
-            summary: 'Gentle conditioning and lower-friction care for straight hair with rough-feeling ends.'
-        },
-        'wavy-to-coily-low': {
-            id: 'guide-wavy-coily-low',
-            title: 'Wavy to Coily Hair | Low Porosity',
-            summary: 'A patient routine focused on lightweight layers, cleansing, and manageable conditioning.'
-        },
-        'wavy-to-coily-medium': {
-            id: 'guide-wavy-coily-medium',
-            title: 'Wavy to Coily Hair | Medium Porosity',
-            summary: 'A flexible routine for waves, curls, and coils that respond to a range of products.'
-        },
-        'wavy-to-coily-high': {
-            id: 'guide-wavy-coily-high',
-            title: 'Wavy to Coily Hair | High Porosity',
-            summary: 'A gentle routine focused on softness, reducing friction, and caring for the ends.'
-        }
-    };
+    if (guideFinderForm && guideFinderResult) {
+        // Each key combines the selected texture and porosity values.
+        const guideSuggestions = {
+            'straight-low': {
+                id: 'guide-straight-low',
+                title: 'Straight Hair | Low Porosity',
+                summary: 'A lightweight starting point for hair that can feel weighed down by richer products.'
+            },
+            'straight-medium': {
+                id: 'guide-straight-medium',
+                title: 'Straight Hair | Medium Porosity',
+                summary: 'A balanced routine for straight hair that responds to a range of products.'
+            },
+            'straight-high': {
+                id: 'guide-straight-high',
+                title: 'Straight Hair | High Porosity',
+                summary: 'Gentle conditioning and lower-friction care for straight hair with rough-feeling ends.'
+            },
+            'wavy-to-coily-low': {
+                id: 'guide-wavy-coily-low',
+                title: 'Wavy to Coily Hair | Low Porosity',
+                summary: 'A patient routine focused on lightweight layers, cleansing, and manageable conditioning.'
+            },
+            'wavy-to-coily-medium': {
+                id: 'guide-wavy-coily-medium',
+                title: 'Wavy to Coily Hair | Medium Porosity',
+                summary: 'A flexible routine for waves, curls, and coils that respond to a range of products.'
+            },
+            'wavy-to-coily-high': {
+                id: 'guide-wavy-coily-high',
+                title: 'Wavy to Coily Hair | High Porosity',
+                summary: 'A gentle routine focused on softness, reducing friction, and caring for the ends.'
+            }
+        };
 
-    // Listen for the quiz form submission.
-    guideFinderForm.addEventListener('submit', (event) => {
-        event.preventDefault();
+        // Listen for the quiz form submission.
+        guideFinderForm.addEventListener('submit', (event) => {
+            event.preventDefault();
 
-        // Read answers only from the quiz form.
-        const answers = new FormData(guideFinderForm);
-        const texture = answers.get('texture');
-        const porosity = answers.get('porosity');
+            // Read answers only from the quiz form.
+            const answers = new FormData(guideFinderForm);
+            const texture = answers.get('texture');
+            const porosity = answers.get('porosity');
 
-        // Ask the visitor to complete both selections.
-        if (!texture || !porosity) {
-            guideFinderResult.innerHTML = `
-                <p>Please choose both options to see a guide suggestion.</p>
-            `;
-        } else if (texture === 'unsure' || porosity === 'unsure') {
-            // If the visitor is unsure, show them all the guides.
-            guideFinderResult.innerHTML = `
-                <h3>Browse all six guides</h3>
-                <p>
-                    Hair texture and porosity can be hard to identify.
-                    Compare the guides and choose the one that sounds closest
-                    to your experience.
-                </p>
-                <a class="button" href="products.html?filter=guide">
-                    View all hair guides
-                </a>
-            `;
-        } else {
-            // Combine the selected values, for example: straight-low.
-            const key = `${texture}-${porosity}`;
-            const suggestion = guideSuggestions[key];
-
-            if (suggestion) {
+            // Ask the visitor to complete both selections.
+            if (!texture || !porosity) {
                 guideFinderResult.innerHTML = `
-                    <h3>Suggested starting point: ${suggestion.title}</h3>
-                    <p>${suggestion.summary}</p>
-                    <a class="button"
-                        href="products.html?filter=guide&amp;guide=${suggestion.id}">
-                        View this guide
-                    </a>
-                    <a class="button secondary-button"
-                        href="products.html?filter=guide">
-                        Compare all six
-                    </a>
+                    <p>Please choose both options to see a guide suggestion.</p>
                 `;
-            } else {
-                // Show a useful fallback rather than leaving the result blank.
+            } else if (texture === 'unsure' || porosity === 'unsure') {
+                // If the visitor is unsure, show them all the guides.
                 guideFinderResult.innerHTML = `
                     <h3>Browse all six guides</h3>
-                    <p>We couldn't match those selections, so you can compare all the guides.</p>
+                    <p>
+                        Hair texture and porosity can be hard to identify.
+                        Compare the guides and choose the one that sounds closest
+                        to your experience.
+                    </p>
                     <a class="button" href="products.html?filter=guide">
                         View all hair guides
                     </a>
                 `;
-            }
-        }
+            } else {
+                // Combine the selected values, for example: straight-low.
+                const key = `${texture}-${porosity}`;
+                const suggestion = guideSuggestions[key];
 
-        // Reveal the result, move keyboard focus to it, and bring it into view.
-        guideFinderResult.hidden = false;
-        guideFinderResult.focus();
-        guideFinderResult.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest'
+                if (suggestion) {
+                    guideFinderResult.innerHTML = `
+                        <h3>Suggested starting point: ${suggestion.title}</h3>
+                        <p>${suggestion.summary}</p>
+                        <a class="button"
+                            href="products.html?filter=guide&amp;guide=${suggestion.id}">
+                            View this guide
+                        </a>
+                        <a class="button secondary-button"
+                            href="products.html?filter=guide">
+                            Compare all six
+                        </a>
+                    `;
+                } else {
+                    // Show a useful fallback rather than leaving the result blank.
+                    guideFinderResult.innerHTML = `
+                        <h3>Browse all six guides</h3>
+                        <p>We couldn't match those selections, so you can compare all the guides.</p>
+                        <a class="button" href="products.html?filter=guide">
+                            View all hair guides
+                        </a>
+                    `;
+                }
+            }
+
+            // Reveal the result, move keyboard focus to it, and bring it into view.
+            guideFinderResult.hidden = false;
+            guideFinderResult.focus();
+            guideFinderResult.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+            });
         });
-    });
-}
+    }
 
     // PRODUCT CATALOGUE
     const productGrid = document.querySelector('[data-product-grid]');
@@ -161,6 +161,7 @@ if (guideFinderForm && guideFinderResult) {
                 name: 'Straight Hair | Low Porosity Guide',
                 category: 'guide',
                 price: 'R150',
+                buyUrl: 'https://lengthhaircare.gumroad.com/l/wfzlrwq',
                 image: '../assets/hair-care-comb-guide.jpg',
                 alt: 'Preview image for the Straight Hair Low Porosity Guide',
                 description: 'A 20-page guide to lightweight care, product build-up, washing, and gentle styling for straight hair.',
@@ -171,6 +172,7 @@ if (guideFinderForm && guideFinderResult) {
                 name: 'Straight Hair | Medium Porosity Guide',
                 category: 'guide',
                 price: 'R150',
+                buyUrl: 'https://lengthhaircare.gumroad.com/l/wswfhx',
                 image: '../assets/hair-care-comb-guide.jpg',
                 alt: 'Preview image for the Straight Hair Medium Porosity Guide',
                 description: 'A 20-page guide to a balanced wash routine, conditioning, gentle handling, and retaining length.',
@@ -181,6 +183,7 @@ if (guideFinderForm && guideFinderResult) {
                 name: 'Straight Hair | High Porosity Guide',
                 category: 'guide',
                 price: 'R150',
+                buyUrl: 'https://lengthhaircare.gumroad.com/l/mmjshu',
                 image: '../assets/hair-care-comb-guide.jpg',
                 alt: 'Preview image for the Straight Hair High Porosity Guide',
                 description: 'A 20-page guide to conditioning, reducing friction, and caring for straight hair with rough-feeling ends.',
@@ -191,6 +194,7 @@ if (guideFinderForm && guideFinderResult) {
                 name: 'Wavy to Coily Hair | Low Porosity Guide',
                 category: 'guide',
                 price: 'R150',
+                buyUrl: 'https://lengthhaircare.gumroad.com/l/yitokw',
                 image: '../assets/hair-care-comb-guide.jpg',
                 alt: 'Preview image for the Wavy to Coily Low Porosity Guide',
                 description: 'A 20-page guide to patient cleansing, lightweight layering, conditioning, and gentle care for waves, curls, and coils.',
@@ -201,6 +205,7 @@ if (guideFinderForm && guideFinderResult) {
                 name: 'Wavy to Coily Hair | Medium Porosity Guide',
                 category: 'guide',
                 price: 'R150',
+                buyUrl: 'https://lengthhaircare.gumroad.com/l/tkbvcd',
                 image: '../assets/hair-care-comb-guide.jpg',
                 alt: 'Preview image for the Wavy to Coily Medium Porosity Guide',
                 description: 'A 20-page guide to a flexible routine, conditioning, detangling, and caring for waves, curls, and coils.',
@@ -211,6 +216,7 @@ if (guideFinderForm && guideFinderResult) {
                 name: 'Wavy to Coily Hair | High Porosity Guide',
                 category: 'guide',
                 price: 'R150',
+                buyUrl: 'https://lengthhaircare.gumroad.com/l/murlvk',
                 image: '../assets/hair-care-comb-guide.jpg',
                 alt: 'Preview image for the Wavy to Coily High Porosity Guide',
                 description: 'A 20-page guide to softness, low-friction handling, conditioning, and caring for the ends of waves, curls, and coils.',
